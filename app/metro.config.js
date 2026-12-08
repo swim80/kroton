@@ -4,5 +4,7 @@ const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
 config.watchFolders = [...(config.watchFolders ?? []), path.resolve(__dirname, '../brand')];
+// Files under ../brand (e.g. logo PNGs) must resolve react-native from the app's node_modules.
+config.resolver.nodeModulesPaths = [path.resolve(__dirname, 'node_modules')];
 
 module.exports = config;
