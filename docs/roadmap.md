@@ -8,6 +8,8 @@
 
 ## v1 — first submit (target: as soon as accounts are ready, ~5–7 weeks)
 - [ ] Core logging: categories, exercises, reels, sets, best, target, history
+  - [x] First build: categories, exercise list with target chips, add exercise, reels, save/edit/delete sets, PB and target feedback, workout summary (offline, EN)
+  - [ ] History with delete + undo, Best and Last time stats, rename/remove custom exercises, NEW RECORD moment
 - [ ] Progress charts, calendar, weekly streak
 - [ ] Optional sign-in (Apple + Google), sync, delete account
 - [ ] Reminders, Apple Health write, export

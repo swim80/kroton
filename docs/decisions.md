@@ -2,6 +2,20 @@
 
 Newest first. One line per decision: date — decision — why.
 
+## 2026-12-08: First build (docs/prompts/01-first-build.md)
+- Expo SDK 58, Expo Router (routes in `app/src/app/`), expo-sqlite, Zustand, Jest (jest-expo). Only Expo Go modules; no paid or native-only dependency.
+- A workout is every set logged on one local calendar day. "Finish workout" on Home shows the summary; there is no start/stop yet.
+- The kg reel steps by equipment (barbell 2.5, dumbbell 2 per hand, machine/cable 5, bodyweight added weight 2.5), as `docs/progression.md` says. This replaces "2.5 kg steps" in CLAUDE.md.
+- Default equipment for the 30 default exercises is in `app/src/data/catalog.ts` (weighted dips and pull-ups are bodyweight with added weight). The user can change equipment and rep range (6–10, 8–12, 10–15, 12–20) on the exercise screen.
+- Progression details the spec leaves open: (a) deload: the oldest of the last 3 sessions counts as "no progress" if it did not beat the session before it, or if there is none; (b) pure bodyweight (0 kg): one more rep on the weakest set, no cap, no deload or weight jump; (c) "earned it" from an off-step weight goes to the next multiple of the step.
+- "Target hit" = at least one set today at ≥ the target weight and ≥ the target reps. "New PB" needs an earlier best to beat, and it outranks "Target hit".
+- The safety note shows at the bottom of every exercise screen until Settings → About exists.
+- The theme reads `brand/tokens.json` directly (Metro watches `brand/`), so there is no copy to drift.
+- A web build with localStorage storage exists only for previews and screenshots; the iPhone app uses SQLite.
+- iOS bundle id proposed: `com.equinoxtech.kroton`. Confirm before the first EAS build: it can't change after the App Store listing.
+- Expo Go previews come from EAS Update, published by a GitHub Action with an `EXPO_TOKEN` secret (`runtimeVersion` policy `sdkVersion`, so Expo Go can load it). Cloud sessions can't reach Expo's servers, so a tunnel from them isn't possible.
+- English only for now; all strings are in `app/src/i18n/en.json`, with `.one`/`.other` plural keys, ready for `el.json`.
+
 - 2026-12-07 — Final logo: bold italic K with horns (Milo's calf → bull), teal stem, teal → blue → violet gradient on black; app accent changes from orange to teal #2DE2C4 — George's choice after several rounds; files in brand/logo/.
 
 - 2026-12-05 — Start GitHub, Expo and Firebase on George's personal accounts; move to Equinoxtech later (repo transfer, Expo project transfer, Firebase owner change). Apple Developer account is Equinoxtech from the start.
