@@ -35,6 +35,14 @@
     "backgroundColor": "#05060a",
     "runtimeVersion": {
       "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "59791b59-ab4f-43ef-8ea8-fb184574370c"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/59791b59-ab4f-43ef-8ea8-fb184574370c"
     }
   }
 }
