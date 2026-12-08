@@ -129,3 +129,11 @@ export const type = {
 
 /** Inactive reel rows: the stat size in the display face, muted (matches the legacy reel). */
 export const reelInactive: TextStyle = { ...type.stat, fontFamily: fontFiles.display600 };
+
+/** A token colour with alpha, for tints of a token (e.g. the accent band behind the reels). */
+export function withAlpha(hex: string, alpha: number): string {
+  const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255)
+    .toString(16)
+    .padStart(2, '0');
+  return `${hex}${a}`;
+}

@@ -26,3 +26,12 @@ export function t(key: StringKey, vars?: Record<string, string | number>): strin
 export function tMaybe(key: string, fallback: string): string {
   return current[key] ?? (en as Record<string, string>)[key] ?? fallback;
 }
+
+type PluralBase<K> = K extends `${infer B}.one` ? B : never;
+export type PluralKey = PluralBase<StringKey>;
+
+/** Plural strings: `<key>.one` / `<key>.other` (Greek uses the same two forms). */
+export function tn(key: PluralKey, count: number, vars?: Record<string, string | number>): string {
+  const form = (count === 1 ? `${key}.one` : `${key}.other`) as StringKey;
+  return t(form, { count, ...vars });
+}
