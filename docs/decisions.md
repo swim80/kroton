@@ -13,6 +13,7 @@ Newest first. One line per decision: date — decision — why.
 - The theme reads `brand/tokens.json` directly (Metro watches `brand/`), so there is no copy to drift.
 - A web build with localStorage storage exists only for previews and screenshots; the iPhone app uses SQLite.
 - iOS bundle id proposed: `com.equinoxtech.kroton`. Confirm before the first EAS build: it can't change after the App Store listing.
+- The Expo project belongs to the Expo organization `equinoxtech-consulting-apps` from the start (not a personal account); CI publishes with a robot user's token.
 - Expo Go previews come from EAS Update, published by a GitHub Action with an `EXPO_TOKEN` secret (`runtimeVersion` policy `sdkVersion`, so Expo Go can load it). Cloud sessions can't reach Expo's servers, so a tunnel from them isn't possible.
 - English only for now; all strings are in `app/src/i18n/en.json`, with `.one`/`.other` plural keys, ready for `el.json`.
 

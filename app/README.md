@@ -30,12 +30,13 @@ The cloud sessions can't reach Expo's servers, so a GitHub Action publishes the 
 
 One-time setup:
 
-1. Create a free Expo account at expo.dev (George's personal account for now, see `docs/decisions.md`).
-2. On expo.dev: avatar → Account settings → Access tokens → Create token. Name it `github-actions` and copy it.
+1. The project lives in the Expo organization `equinoxtech-consulting-apps` (`owner` in `app.json`).
+2. On expo.dev: organization settings → Access tokens → Add robot. Name it `github-actions`, role Developer,
+   then create a token for it and copy it.
 3. On GitHub: `swim80/kroton` → Settings → Secrets and variables → Actions → New repository secret.
    Name: `EXPO_TOKEN`, value: the token.
 4. GitHub → Actions → "EAS Update (preview)" → Run workflow (or push a commit). The app is linked to the
    expo.dev project `59791b59-ab4f-43ef-8ea8-fb184574370c` (`extra.eas.projectId` in `app.json`).
-5. On the iPhone: install **Expo Go** from the App Store and sign in with the same Expo account.
+5. On the iPhone: install **Expo Go** from the App Store and sign in with an Expo account that is a member of the organization.
 6. On expo.dev: Projects → kroton → Updates → open the latest update on branch `preview` → "Preview" and
    scan the QR code with the iPhone camera. It opens in Expo Go.
