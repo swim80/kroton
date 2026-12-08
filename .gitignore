@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+web-build/
+ios/
+android/
+*.log
+.env
+.env.*
+!.env.example
+serviceAccount*.json
+.DS_Store
+.firebase/
+
+# keep brand icon exports
+!brand/logo/ios/
