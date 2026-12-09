@@ -14,3 +14,9 @@ serviceAccount*.json
 
 # keep brand icon exports
 !brand/logo/ios/
+
+# test outputs
+app/coverage/
+app/test-results.json
+test-report.xlsx
+test-report.md

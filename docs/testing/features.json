@@ -1,0 +1,30 @@
+{
+  "_about": "Test areas. Every automated test title starts with [AREA-NN]; AREA must be listed here. IDs are never renumbered or reused.",
+  "areas": {
+    "TGT": {
+      "feature": "Today's target (progression rule)",
+      "spec": "docs/progression.md",
+      "files": ["src/progression.ts"]
+    },
+    "WRK": {
+      "feature": "Workout logic: score, PB, set feedback, summary",
+      "spec": "docs/product-spec.md",
+      "files": ["src/logic/"]
+    },
+    "STO": {
+      "feature": "Local storage: exercises and sets",
+      "spec": "docs/product-spec.md",
+      "files": ["src/store/", "src/data/"]
+    },
+    "UI-LIST": {
+      "feature": "Screen: exercise list with target chips",
+      "spec": "docs/progression.md#how-the-user-sees-it-keep-it-elegant",
+      "files": ["src/app/category/", "src/components/Chip.tsx"]
+    },
+    "UI-HOME": { "feature": "Screen: home (muscle groups, finish workout)", "spec": "docs/product-spec.md", "files": ["src/app/index.tsx"], "planned": true },
+    "UI-LOG": { "feature": "Screen: log a set (reels, save, feedback, edit/delete)", "spec": "docs/progression.md", "files": ["src/app/exercise/", "src/components/Reel.tsx", "src/components/Feedback.tsx"], "planned": true },
+    "UI-SUM": { "feature": "Screen: end-of-workout summary", "spec": "docs/progression.md", "files": ["src/app/summary.tsx"], "planned": true },
+    "UI-ADD": { "feature": "Screen: add exercise", "spec": "docs/product-spec.md", "files": ["src/app/add-exercise.tsx"], "planned": true },
+    "E2E": { "feature": "End-to-end journeys on the iOS simulator (Maestro)", "spec": "docs/testing/strategy.md", "files": [], "planned": true }
+  }
+}

@@ -44,13 +44,14 @@ Read this file first in every session. Keep it short and current: when a decisio
 - All user-facing strings in `app/src/i18n/{en,el}.json`. No literal strings in components.
 - Small PRs, one concern each. Conventional commits (`feat:`, `fix:`, `chore:`).
 - Before declaring work done: typecheck, lint, tests pass; run the app on the iOS simulator or device via Expo.
+- Testing (see `docs/testing/strategy.md`): every test title starts with an ID `[AREA-NN]` registered in `docs/testing/features.json`. IDs are never renumbered or reused. A new feature ships with logic and screen tests (plus a `MAN-` row in `docs/testing/manual-checklist.md` if it needs the real iPhone). A bug fix starts with a failing test that reproduces it. CI (`Tests` workflow) fails on a missing ID, a duplicate ID, or a failing test.
 - Never commit secrets. Firebase config for the client is fine; service accounts and API keys for servers are not.
 
 ## Subagents in `.claude/agents/`
 
 - `app-store-reviewer` — checks changes against App Store Review Guidelines before every TestFlight/submit.
 - `ui-guardian` — checks screens against the design rules above and `brand/tokens.json`.
-- `tester` — writes and runs unit/integration tests for logic (scores, targets, streaks, sync).
+- `tester` — writes and runs the test library (logic, screens, journeys), keeps IDs and `features.json` up to date, and reports new vs regression.
 
 ## Skills in `.claude/skills/`
 

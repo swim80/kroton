@@ -154,7 +154,9 @@ export function todaysTarget(
       const prev = sessions[firstIndex + i - 1];
       return !prev || !madeProgress(prev, s);
     });
-    if (allAtW && noProgress) {
+    // Not when every set already reached repMax: "earned it" wins (spec rule 3, note).
+    const allAtTop = reps.every((r) => r >= repMax);
+    if (allAtW && noProgress && !allAtTop) {
       return { kind: 'deload', kg: roundDownToStep(W * DELOAD_FACTOR, step), reps: repMin, last };
     }
   }
