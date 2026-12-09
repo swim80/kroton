@@ -50,7 +50,7 @@ jobs:
       - name: Test report
         id: report
         env:
-          LABEL: ${{ github.event_name == 'pull_request' && format('PR #{0}', github.event.number) || github.ref_name }}
+          LABEL: "${{ github.event_name == 'pull_request' && format('PR #{0}', github.event.number) || github.ref_name }}"
         run: python3 scripts/test_report.py --jest app/test-results.json --coverage app/coverage/coverage-summary.json --label "$LABEL" --xlsx test-report.xlsx --md test-report.md
 
       - name: Publish summary
