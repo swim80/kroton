@@ -27,7 +27,7 @@ const set = (exerciseId: string, date: string, kg: number, reps: number): Logged
 });
 
 describe('score (Epley)', () => {
-  it('follows the spec', () => {
+  it('[WRK-01] follows the spec', () => {
     expect(score(100, 1)).toBe(100);
     expect(score(0, 15)).toBe(15);
     expect(score(80, 12)).toBeCloseTo(112);
@@ -35,7 +35,7 @@ describe('score (Epley)', () => {
 });
 
 describe('targetFor', () => {
-  it("ignores today's sets", () => {
+  it("[WRK-02] ignores today's sets", () => {
     const sets = [set('bench-press', '2026-12-05', 80, 12), set('bench-press', TODAY, 82.5, 8)];
     expect(targetFor(bench, sets, TODAY)).toMatchObject({ kind: 'earned', kg: 82.5, reps: 8 });
   });
@@ -45,26 +45,26 @@ describe('feedbackFor', () => {
   const target = targetFor(bench, [set('bench-press', '2026-12-05', 80, 10)], TODAY); // 80 × 11
   const others = [{ kg: 80, reps: 10 }];
 
-  it('new PB beats target hit', () => {
+  it('[WRK-03] new PB beats target hit', () => {
     expect(feedbackFor({ kg: 80, reps: 11 }, others, target)).toEqual({ kind: 'pb' });
   });
-  it('target hit without a PB', () => {
+  it('[WRK-04] target hit without a PB', () => {
     expect(feedbackFor({ kg: 80, reps: 11 }, [{ kg: 100, reps: 5 }], target)).toEqual({ kind: 'hit' });
   });
-  it('x of y at the target weight', () => {
+  it('[WRK-05] x of y at the target weight', () => {
     expect(feedbackFor({ kg: 80, reps: 9 }, others, target)).toEqual({
       kind: 'progress',
       reps: 9,
       target: 11,
     });
   });
-  it('first set ever is not a PB', () => {
+  it('[WRK-06] first set ever is not a PB', () => {
     expect(feedbackFor({ kg: 60, reps: 8 }, [], { kind: 'none' })).toEqual({ kind: 'saved' });
   });
 });
 
 describe('workoutSummary', () => {
-  it('counts targets hit and next targets', () => {
+  it('[WRK-07] counts targets hit and next targets', () => {
     const sets = [
       set('bench-press', '2026-12-05', 80, 12),
       set('bench-press', '2026-12-05', 80, 12),

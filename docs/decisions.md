@@ -2,6 +2,15 @@
 
 Newest first. One line per decision: date — decision — why.
 
+## 2026-12-09: Test library and reports
+Four layers (logic, screens, journeys with Maestro, a manual iPhone checklist), test IDs per feature area (`docs/testing/features.json`), and new vs regression counted against the last release (`docs/testing/baseline.json`). Every PR gets a report comment plus an Excel report artifact. Spec fix: no deload when every set reached repMax ("earned it" wins). See `docs/testing/strategy.md`.
+
+## 2026-12-08: "Today's target" progression rule
+Double progression, 8–12 default range, weight step by equipment (barbell 2.5 / dumbbell 2 / machine 5), hold the weight on a miss, deload −10% after 3 sessions without progress, hold the weight after a break of more than 21 days. Full spec: `docs/progression.md`.
+
+## 2026-12-08: Analytics and privacy
+Firebase Crashlytics plus Google Analytics for Firebase, with analytics opt-in and a switch in Settings. Apple Health is write-only. Support contact: support@equinoxtech-consulting.com. The privacy policy at equinoxtech-consulting.com/kroton/privacy/ commits the app to: in-app account deletion (data removed within 30 days), data export, an analytics switch, and Firebase in an EU region.
+
 ## 2026-12-08: First build (docs/prompts/01-first-build.md)
 - Expo SDK 58, Expo Router (routes in `app/src/app/`), expo-sqlite, Zustand, Jest (jest-expo). Only Expo Go modules; no paid or native-only dependency.
 - A workout is every set logged on one local calendar day. "Finish workout" on Home shows the summary; there is no start/stop yet.
@@ -30,9 +39,3 @@ Newest first. One line per decision: date — decision — why.
 - 2026-12-04 — New domain for the app (e.g. kroton.app) for privacy policy, support and landing page.
 - 2026-12-04 — Development by George with Claude Code. Corporate Mac not to be used for this project; Claude Code on the web + Expo EAS cloud builds, or a personal Mac.
 - 2026-11-25 — Expo/React Native, Firebase, optional login (Apple + Google), sets on reels, English + Greek, all countries.
-
-## 2026-12-08: "Today's target" progression rule
-Double progression, 8–12 default range, weight step by equipment (barbell 2.5 / dumbbell 2 / machine 5), hold the weight on a miss, deload −10% after 3 sessions without progress, hold the weight after a break of more than 21 days. Full spec: `docs/progression.md`.
-
-## 2026-12-08: Analytics and privacy
-Firebase Crashlytics plus Google Analytics for Firebase, with analytics opt-in and a switch in Settings. Apple Health is write-only. Support contact: support@equinoxtech-consulting.com. The privacy policy at equinoxtech-consulting.com/kroton/privacy/ commits the app to: in-app account deletion (data removed within 30 days), data export, an analytics switch, and Firebase in an EU region.

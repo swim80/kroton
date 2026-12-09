@@ -25,7 +25,7 @@ For the exercise, take the **last session** S, meaning the most recent day it wa
 
 1. **No history** → no target. The chip says *"Pick a weight you can lift 8–12 times"* (EL: *«Διάλεξε βάρος για 8–12 επαναλήψεις»*).
 2. **Long break**: if S was more than **21 days** ago → target **W × min(reps(W))**. Chip: *"Welcome back: match last time"* (EL: *«Καλώς ήρθες πίσω: ίδιο με την προηγούμενη φορά»*).
-3. **Deload**: if the last **3 sessions** were all at W and none of them made **progress** (see below) → target **round_down(W × 0.9, step) × repMin**. Chip: *"Deload: −10%, build back up"* (EL: *«Αποφόρτιση: −10%, και ξανά πάνω»*). The deload happens once; the next session is evaluated normally from the new weight.
+3. **Deload**: if the last **3 sessions** were all at W and none of them made **progress** (see below) → target **round_down(W × 0.9, step) × repMin**. Chip: *"Deload: −10%, build back up"* (EL: *«Αποφόρτιση: −10%, και ξανά πάνω»*). The deload happens once; the next session is evaluated normally from the new weight. **Exception (added 2026-12-09):** no deload when every set at W reached repMax. In that case rule 4 (earned it) applies, so a user who keeps hitting the top without adding weight is told to go up, not down.
 4. **Earned it**: if **every** set at W reached **repMax** → target **(W + step) × repMin**. Chip: *"▲ +2.5 kg: you earned it"* (EL: *«▲ +2.5 kg: το κέρδισες»*), using the exercise's own step.
 5. **Below range**: if any set at W was **below repMin** → target **W × repMin** (hold the weight).
 6. **Otherwise** (inside the range, not all at the top) → target **W × min(repMax, min(reps(W)) + 1)**, i.e. one more rep on the weakest set.
@@ -64,4 +64,5 @@ Principle: one number to aim for, shown where the user is about to lift, and no 
 | 80 kg ×3 sessions, totals 30 → 30 → 29 | 8–12 | 2.5 | **70 × 8** (deload: 80 × 0.9 = 72, rounded down to 70) |
 | 80 kg: 12, 12, 12, logged 30 days ago | 8–12 | 2.5 | **80 × 12** (rule 2 wins over rule 4) |
 | sets at 80, 80, 77.5 | 8–12 | 2.5 | W = 80 (most sets) |
+| 80 kg ×3 sessions, all 12, 12, 12 (no weight added) | 8–12 | 2.5 | **82.5 × 8** (earned wins over deload) |
 
