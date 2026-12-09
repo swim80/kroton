@@ -175,10 +175,10 @@ def write_xlsx(path, label, tests, rows, cov, baseline, problems):
     if cov:
         c = wb.create_sheet("Coverage")
         style_header(c, ["File", "Lines %", "Branches %", "Functions %", "Statements %"], [52, 10, 12, 12, 13])
-        for path, d in sorted(cov.items()):
-            if path == "total":
+        for file, d in sorted(cov.items()):
+            if file == "total":
                 continue
-            c.append([path.split("/app/")[-1], d["lines"]["pct"], d["branches"]["pct"], d["functions"]["pct"], d["statements"]["pct"]])
+            c.append([file.split("/app/")[-1], d["lines"]["pct"], d["branches"]["pct"], d["functions"]["pct"], d["statements"]["pct"]])
             for cell in c[c.max_row]:
                 cell.font = BODY
 
