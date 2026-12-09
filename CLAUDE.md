@@ -21,10 +21,9 @@ Read this file first in every session. Keep it short and current: when a decisio
 - Free app. No ads, no in-app purchases, no RevenueCat in v1.
 - Works fully without an account (local-first, offline). Optional sign-in with Apple or Google syncs to Firebase. Sign in with Apple must be offered whenever Google is.
 - In-app account deletion is mandatory (App Store 5.1.1(v)) and must delete Firebase data too.
-- Logging model: workout → exercise → sets. A set = kg (2.5 kg steps) × reps (1–50). Score = estimated 1RM, Epley: `kg × (1 + reps/30)`, reps = 1 → kg; bodyweight (kg = 0) → reps.
+- Logging model: workout → exercise → sets. A set = kg (step by equipment, see `docs/progression.md`) × reps (1–50). Score = estimated 1RM, Epley: `kg × (1 + reps/30)`, reps = 1 → kg; bodyweight (kg = 0) → reps.
 - Categories: Chest, Back, Legs, Shoulders, Arms; 6 default exercises each (see `docs/product-spec.md`), user can add more.
 - "Today's target" follows `docs/progression.md` exactly (double progression, 8–12, step by equipment, deload rule). Implement it as a pure, unit-tested function, and make every test case in that file pass.
-- Today's target: best set +1 rep while reps < 12, else +2.5 kg at the same reps.
 - Streak is weekly (at least one workout per week), plus a daily calendar view.
 - v1 also includes: progress charts (1M/3M/6M/1Y, top 6 exercises per category), local reminders, Apple Health workout write, Excel/CSV export, English + Greek (follows device language).
 - v1.1 (after approval): weekly summary, home-screen widget.

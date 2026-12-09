@@ -29,7 +29,7 @@ Gym-goers who train with weights several times a week and want to progress witho
 ## Rules and formulas
 - Score (est. 1RM, Epley): `kg × (1 + reps/30)`; reps = 1 → kg; kg = 0 → reps.
 - Best = highest score ever for that exercise. A set beats best if its score is higher.
-- Today's target: from the best set — reps < 12 → same kg, reps + 1; else kg + 2.5, same reps.
+- Today's target: see `docs/progression.md` (double progression, from the last session).
 - Weekly streak: consecutive ISO weeks with ≥ 1 workout.
 - Units: stored in kg; lb shown converted (1 kg = 2.20462 lb), lb reel in 5 lb steps.
 

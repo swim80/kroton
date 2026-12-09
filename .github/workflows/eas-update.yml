@@ -1,0 +1,53 @@
+# Publishes the app to EAS Update so it opens in Expo Go on an iPhone.
+# Needs one repository secret: EXPO_TOKEN (an Expo access token). See app/README.md.
+name: EAS Update (preview)
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['app/**', 'brand/**', '.github/workflows/eas-update.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: eas-update-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Check for EXPO_TOKEN
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        working-directory: .
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN repository secret first (see app/README.md)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      - name: Typecheck, lint, test
+        run: npm run typecheck && npm run lint && npm test -- --ci
+
+      - name: Publish update
+        env:
+          MESSAGE: ${{ github.event.head_commit.message || 'Manual update' }}
+        run: eas update --branch preview --environment preview --message "${MESSAGE%%$'\n'*}" --non-interactive
