@@ -1,21 +1,22 @@
 import { render, screen, fireEvent } from '@testing-library/react-native';
 
-import { memoryRepo } from '../../test/memoryRepo';
+import { memoryRepo } from '../test/memoryRepo';
 
 const mockRepo = memoryRepo();
 const mockPush = jest.fn();
 let mockCategory = 'chest';
 
-jest.mock('../../data/db', () => ({ createRepo: () => mockRepo }));
+jest.mock('../data/db', () => ({ createRepo: () => mockRepo }));
 jest.mock('expo-router', () => ({
   router: { push: (...args: unknown[]) => mockPush(...args) },
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ id: mockCategory }),
 }));
 
-import { localDay } from '../../logic/dates';
-import { useStore } from '../../store/useStore';
-import CategoryScreen from '../category/[id]';
+/* eslint-disable import/first -- imports must come after jest.mock() */
+import { localDay } from '../logic/dates';
+import { useStore } from '../store/useStore';
+import CategoryScreen from '../app/category/[id]';
 
 /** YYYY-MM-DD, `n` days before today. */
 const daysAgo = (n: number) => {

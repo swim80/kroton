@@ -3,6 +3,7 @@ import { memoryRepo } from '../test/memoryRepo';
 const mockRepo = memoryRepo();
 jest.mock('../data/db', () => ({ createRepo: () => mockRepo }));
 
+/* eslint-disable import/first -- imports must come after jest.mock() */
 // Imported after the mock so the store uses the in-memory mockRepo.
 import { DEFAULT_EXERCISES } from '../data/catalog';
 import { useStore } from './useStore';
