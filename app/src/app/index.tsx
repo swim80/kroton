@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -8,11 +9,17 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { Txt } from '../components/Txt';
 import { CATEGORIES, type CategoryId } from '../data/catalog';
 import { t, tn } from '../i18n';
+import { tick } from '../lib/haptics';
+import { useLook } from '../lib/useLook';
 import { localDay } from '../logic/dates';
 import { useStore } from '../store/useStore';
-import { colors, plateColors, radius, size, space } from '../theme';
+import { colors, plateColors, radius, space } from '../theme';
 
-const icon = require('../../../brand/logo/ios/icon-120.png');
+// The K mark + KROTON wordmark lockup, trimmed, 466×120 px, transparent = @3x for the 155×40 pt it is shown at (brand/logo).
+const logo = require('../../../brand/logo/kroton-logo-header.png');
+const LOGO_HEIGHT = 40;
+const LOGO_WIDTH = Math.round((LOGO_HEIGHT * 466) / 120);
+const GLOW_HEIGHT = 260;
 
 const PLATE = 104;
 
@@ -26,11 +33,12 @@ function CategoryCard({
   trained: boolean;
 }) {
   const plate = plateColors[id];
+  const look = useLook();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push({ pathname: '/category/[id]', params: { id } })}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.card, { borderColor: look.cardBorder }, pressed && styles.pressed]}
     >
       <View style={[styles.stripe, { backgroundColor: plate }]} />
       <View style={styles.cardText}>
@@ -50,6 +58,8 @@ export default function Home() {
   const exercises = useStore((s) => s.exercises);
   const sets = useStore((s) => s.sets);
   const today = localDay();
+  const look = useLook();
+  const toggleLook = useStore((s) => s.toggleLook);
 
   const { counts, trained, todaySets } = useMemo(() => {
     const counts = new Map<CategoryId, number>();
@@ -69,16 +79,28 @@ export default function Home() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      <LinearGradient colors={look.headerGlow} style={styles.glow} pointerEvents="none" />
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.brand}>
-          <Image source={icon} style={styles.icon} accessibilityIgnoresInvertColors />
-          <View>
-            <Txt variant="heading">{t('app.name')}</Txt>
-            <Txt variant="small" color={colors.muted}>
-              {t('app.tagline')}
-            </Txt>
-          </View>
-        </View>
+        <Pressable
+          accessibilityRole="header"
+          accessibilityLabel={t('app.name')}
+          accessibilityHint={t('home.lookHint', { look: look.id })}
+          delayLongPress={600}
+          onLongPress={() => {
+            tick();
+            toggleLook();
+          }}
+          style={styles.brand}
+          testID="home-logo"
+        >
+          <Image source={logo} style={styles.logo} contentFit="contain" accessibilityIgnoresInvertColors />
+          <Txt variant="small" color={colors.muted} style={styles.tagline}>
+            {t('app.tagline')}
+          </Txt>
+          <Txt variant="small" color={colors.muted} style={styles.lookHint}>
+            {t('home.lookHint', { look: look.id })}
+          </Txt>
+        </Pressable>
 
         <View style={styles.cards}>
           {CATEGORIES.map((id) => (
@@ -102,8 +124,11 @@ export default function Home() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   content: { padding: space.s4, gap: space.s5 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingTop: space.s2 },
-  icon: { width: size.tapMin, height: size.tapMin, borderRadius: radius.sm },
+  glow: { position: 'absolute', top: 0, left: 0, right: 0, height: GLOW_HEIGHT },
+  brand: { gap: space.s1, paddingTop: space.s3 },
+  logo: { width: LOGO_WIDTH, height: LOGO_HEIGHT },
+  tagline: { letterSpacing: 2, textTransform: 'uppercase' },
+  lookHint: { opacity: 0.6 },
   cards: { gap: space.s2 },
   card: {
     minHeight: PLATE,

@@ -14,6 +14,7 @@
   "format.bw": "BW",
   "home.trainedToday": "✓ Trained today",
   "home.finish": "Finish workout",
+  "home.lookHint": "Look {{look}} · hold the logo to compare",
   "category.add": "+ Add exercise",
   "add.title": "Add an exercise",
   "add.placeholder": "e.g. Pec deck",

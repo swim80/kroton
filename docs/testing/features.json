@@ -4,27 +4,72 @@
     "TGT": {
       "feature": "Today's target (progression rule)",
       "spec": "docs/progression.md",
-      "files": ["src/progression.ts"]
+      "files": [
+        "src/progression.ts"
+      ]
     },
     "WRK": {
       "feature": "Workout logic: score, PB, set feedback, summary",
       "spec": "docs/product-spec.md",
-      "files": ["src/logic/"]
+      "files": [
+        "src/logic/"
+      ]
     },
     "STO": {
       "feature": "Local storage: exercises and sets",
       "spec": "docs/product-spec.md",
-      "files": ["src/store/", "src/data/"]
+      "files": [
+        "src/store/",
+        "src/data/"
+      ]
     },
     "UI-LIST": {
       "feature": "Screen: exercise list with target chips",
       "spec": "docs/progression.md#how-the-user-sees-it-keep-it-elegant",
-      "files": ["src/app/category/", "src/components/Chip.tsx"]
+      "files": [
+        "src/app/category/",
+        "src/components/Chip.tsx"
+      ]
     },
-    "UI-HOME": { "feature": "Screen: home (muscle groups, finish workout)", "spec": "docs/product-spec.md", "files": ["src/app/index.tsx"], "planned": true },
-    "UI-LOG": { "feature": "Screen: log a set (reels, save, feedback, edit/delete)", "spec": "docs/progression.md", "files": ["src/app/exercise/", "src/components/Reel.tsx", "src/components/Feedback.tsx"], "planned": true },
-    "UI-SUM": { "feature": "Screen: end-of-workout summary", "spec": "docs/progression.md", "files": ["src/app/summary.tsx"], "planned": true },
-    "UI-ADD": { "feature": "Screen: add exercise", "spec": "docs/product-spec.md", "files": ["src/app/add-exercise.tsx"], "planned": true },
-    "E2E": { "feature": "End-to-end journeys on the iOS simulator (Maestro)", "spec": "docs/testing/strategy.md", "files": [], "planned": true }
+    "UI-HOME": {
+      "feature": "Screen: home (muscle groups, finish workout)",
+      "spec": "docs/prompts/02-design-pass.md",
+      "files": [
+        "src/app/index.tsx",
+        "src/lib/useLook.ts"
+      ]
+    },
+    "UI-LOG": {
+      "feature": "Screen: log a set (reels, save, feedback, edit/delete)",
+      "spec": "docs/progression.md",
+      "files": [
+        "src/app/exercise/",
+        "src/components/Reel.tsx",
+        "src/components/Feedback.tsx"
+      ],
+      "planned": true
+    },
+    "UI-SUM": {
+      "feature": "Screen: end-of-workout summary",
+      "spec": "docs/progression.md",
+      "files": [
+        "src/app/summary.tsx"
+      ],
+      "planned": true
+    },
+    "UI-ADD": {
+      "feature": "Screen: add exercise",
+      "spec": "docs/product-spec.md",
+      "files": [
+        "src/app/add-exercise.tsx"
+      ],
+      "planned": true
+    },
+    "E2E": {
+      "feature": "End-to-end journeys on the iOS simulator (Maestro)",
+      "spec": "docs/testing/strategy.md",
+      "files": [],
+      "planned": true
+    }
   }
 }

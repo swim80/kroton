@@ -2,6 +2,11 @@
 
 Newest first. One line per decision: date — decision — why.
 
+## 2026-12-09: Design pass (George's first-device feedback)
+- The Home header uses the real logo lockup (transparent, @3x: `brand/logo/kroton-logo-header.png`) plus the uppercase tagline, over a soft glow.
+- Two looks to compare on the iPhone: **A (default, subtle)**, a navy glow with neutral cards, and **B (bolder)**, a teal → blue → violet glow, blue-tinted card edges, a violet-edged earned chip, and a teal → blue Save button. Long-press the logo to switch (not saved between launches). George picks one; then the other is removed along with the switch and its hint.
+- Teal stays the only action colour, and plate colours never change (test UI-HOME-06).
+
 ## 2026-12-09: Test library and reports
 Four layers (logic, screens, journeys with Maestro, a manual iPhone checklist), test IDs per feature area (`docs/testing/features.json`), and new vs regression counted against the last release (`docs/testing/baseline.json`). Every PR gets a report comment plus an Excel report artifact. Spec fix: no deload when every set reached repMax ("earned it" wins). See `docs/testing/strategy.md`.
 

@@ -31,7 +31,8 @@ Read this file first in every session. Keep it short and current: when a decisio
 ## Design rules
 
 - Use only `brand/tokens.json`. Never hard-code a colour, font size, radius or spacing that isn't a token.
-- Dark only (near-black #05060A). One accent (`accent` teal #2DE2C4) per screen, for the single action or celebration. The teal → blue → violet brand gradient is for the logo, the record moment and marketing only.
+- Dark only (near-black #05060A). One action colour (`accent` teal #2DE2C4) per screen. The logo's blue and violet (`brand-*` tokens) may appear only as quiet supporting tones, through the active **look** in `theme.ts` (`looks.A` subtle default, `looks.B` bolder): header glow, card edges, the earned-weight chip, and the Save button fill in B. Never as a second action colour, never on plates. Read colours via `useLook()`, never hard-code them.
+- The Home header shows the real logo lockup (`brand/logo/kroton-logo-header.png`), never the name typed in a font.
 - App icon and logos live in `brand/logo/` (SVG + PNG, iOS sizes in `brand/logo/ios/`).
 - Plate colours have fixed meanings (chest red, back blue, legs yellow, shoulders green, arms purple). Never reuse them for anything else.
 - Barlow Condensed for numbers and titles, Inter for text. Numbers never wrap.

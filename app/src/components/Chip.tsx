@@ -1,17 +1,25 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, radius, space, withAlpha } from '../theme';
+import { useLook } from '../lib/useLook';
+import { colors, radius, space } from '../theme';
 import { Txt } from './Txt';
 
 export type ChipTone = 'default' | 'accent' | 'muted';
 
 export function Chip({ label, tone = 'default' }: { label: string; tone?: ChipTone }) {
+  const { earned } = useLook();
   return (
-    <View style={[styles.chip, tone === 'accent' && styles.accent, tone === 'muted' && styles.muted]}>
+    <View
+      style={[
+        styles.chip,
+        tone === 'accent' && { backgroundColor: earned.fill, borderColor: earned.border },
+        tone === 'muted' && styles.muted,
+      ]}
+    >
       <Txt
         variant="label"
         number
-        color={tone === 'accent' ? colors.accent : tone === 'muted' ? colors.muted : colors.ink}
+        color={tone === 'accent' ? earned.text : tone === 'muted' ? colors.muted : colors.ink}
       >
         {label}
       </Txt>
@@ -28,6 +36,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.surface2,
   },
-  accent: { backgroundColor: withAlpha(colors.accent, 0.14), borderColor: withAlpha(colors.accent, 0.45) },
   muted: { backgroundColor: 'transparent', borderColor: colors.line },
 });

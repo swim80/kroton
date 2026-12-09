@@ -22,7 +22,11 @@ type ColorName =
   | 'plate-legs'
   | 'plate-shoulders'
   | 'plate-arms'
-  | 'plate-off';
+  | 'plate-off'
+  | 'brand-teal'
+  | 'brand-blue'
+  | 'brand-violet'
+  | 'brand-navy';
 
 const px = (v: string) => parseFloat(v);
 
@@ -59,6 +63,51 @@ export const plateColors = {
   shoulders: color('plate-shoulders'),
   arms: color('plate-arms'),
 } as const;
+
+/** Logo colours. Supporting tones only: never on plates, never a second action colour. */
+export const brand = {
+  teal: color('brand-teal'),
+  blue: color('brand-blue'),
+  violet: color('brand-violet'),
+  navy: color('brand-navy'),
+} as const;
+
+export type LookId = 'A' | 'B';
+
+/**
+ * Two looks to compare on the iPhone (docs/prompts/02-design-pass.md).
+ * A (default, subtle): a navy glow behind the logo; cards and rows keep their neutral surfaces.
+ * B (bolder): a teal → blue → violet glow, a blue-tinted card edge, and the earned-weight chip
+ * and Save button carry the logo gradient. Teal stays the only action colour in both.
+ */
+export interface Look {
+  id: LookId;
+  /** Colours of the glow behind the Home header, top to bottom (fades into bg). */
+  headerGlow: readonly [string, string, ...string[]];
+  /** Border of cards and list rows. */
+  cardBorder: string;
+  /** Fill of the primary (Save) button: one colour, or a left → right gradient. */
+  action: readonly [string, ...string[]];
+  /** The "earned it ▲" chip: border and text colours. */
+  earned: { border: string; fill: string; text: string };
+}
+
+export const looks: Record<LookId, Look> = {
+  A: {
+    id: 'A',
+    headerGlow: [withAlpha(brand.navy, 1), withAlpha(brand.navy, 0.5), withAlpha(color('bg'), 0)],
+    cardBorder: color('line'),
+    action: [color('accent')],
+    earned: { border: withAlpha(color('accent'), 0.45), fill: withAlpha(color('accent'), 0.14), text: color('accent') },
+  },
+  B: {
+    id: 'B',
+    headerGlow: [withAlpha(brand.teal, 0.22), withAlpha(brand.blue, 0.18), withAlpha(brand.violet, 0.12), withAlpha(color('bg'), 0)],
+    cardBorder: withAlpha(brand.blue, 0.28),
+    action: [brand.teal, brand.blue],
+    earned: { border: withAlpha(brand.violet, 0.6), fill: withAlpha(brand.blue, 0.16), text: color('accent') },
+  },
+};
 
 export const space = {
   s1: token(tokens.spacing.tokens, 'space-1'),

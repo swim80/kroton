@@ -4,9 +4,13 @@ import { DEFAULT_EXERCISES, type CategoryId } from '../data/catalog';
 import { createRepo } from '../data/db';
 import type { Exercise, LoggedSet, Repo } from '../data/types';
 import { DEFAULT_REP_MAX, DEFAULT_REP_MIN, type Equipment } from '../progression';
+import type { LookId } from '../theme';
 
 interface State {
   ready: boolean;
+  /** Design look being compared (A subtle / B bolder). Long-press the Home logo to switch. Not persisted. */
+  look: LookId;
+  toggleLook(): void;
   exercises: Exercise[];
   sets: LoggedSet[];
   init(): void;
@@ -45,6 +49,10 @@ function seedDefaults(existing: Exercise[], r: Repo): Exercise[] {
 
 export const useStore = create<State>((set, get) => ({
   ready: false,
+  look: 'A',
+  toggleLook() {
+    set({ look: get().look === 'A' ? 'B' : 'A' });
+  },
   exercises: [],
   sets: [],
 
