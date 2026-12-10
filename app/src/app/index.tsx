@@ -9,7 +9,6 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { Txt } from '../components/Txt';
 import { CATEGORIES, type CategoryId } from '../data/catalog';
 import { t, tn } from '../i18n';
-import { tick } from '../lib/haptics';
 import { useLook } from '../lib/useLook';
 import { localDay } from '../logic/dates';
 import { useStore } from '../store/useStore';
@@ -59,7 +58,6 @@ export default function Home() {
   const sets = useStore((s) => s.sets);
   const today = localDay();
   const look = useLook();
-  const toggleLook = useStore((s) => s.toggleLook);
 
   const { counts, trained, todaySets } = useMemo(() => {
     const counts = new Map<CategoryId, number>();
@@ -81,26 +79,12 @@ export default function Home() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <LinearGradient colors={look.headerGlow} style={styles.glow} pointerEvents="none" />
       <ScrollView contentContainerStyle={styles.content}>
-        <Pressable
-          accessibilityRole="header"
-          accessibilityLabel={t('app.name')}
-          accessibilityHint={t('home.lookHint', { look: look.id })}
-          delayLongPress={600}
-          onLongPress={() => {
-            tick();
-            toggleLook();
-          }}
-          style={styles.brand}
-          testID="home-logo"
-        >
+        <View accessibilityRole="header" accessibilityLabel={t('app.name')} style={styles.brand} testID="home-logo">
           <Image source={logo} style={styles.logo} contentFit="contain" accessibilityIgnoresInvertColors />
           <Txt variant="small" color={colors.muted} style={styles.tagline}>
             {t('app.tagline')}
           </Txt>
-          <Txt variant="small" color={colors.muted} style={styles.lookHint}>
-            {t('home.lookHint', { look: look.id })}
-          </Txt>
-        </Pressable>
+        </View>
 
         <View style={styles.cards}>
           {CATEGORIES.map((id) => (
@@ -128,7 +112,6 @@ const styles = StyleSheet.create({
   brand: { gap: space.s1, paddingTop: space.s3 },
   logo: { width: LOGO_WIDTH, height: LOGO_HEIGHT },
   tagline: { letterSpacing: 2, textTransform: 'uppercase' },
-  lookHint: { opacity: 0.6 },
   cards: { gap: space.s2 },
   card: {
     minHeight: PLATE,

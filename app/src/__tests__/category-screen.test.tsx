@@ -15,7 +15,10 @@ jest.mock('expo-router', () => ({
 
 /* eslint-disable import/first -- imports must come after jest.mock() */
 import { localDay } from '../logic/dates';
+import { StyleSheet } from 'react-native';
+
 import { useStore } from '../store/useStore';
+import { plateColors } from '../theme';
 import CategoryScreen from '../app/category/[id]';
 
 /** YYYY-MM-DD, `n` days before today. */
@@ -77,5 +80,18 @@ describe('screen: exercise list (Today\'s target chips)', () => {
     await render(<CategoryScreen />);
     await fireEvent.press(screen.getByText('+ Add exercise'));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/add-exercise', params: { category: 'arms' } });
+  });
+
+  it('[UI-LIST-08] the dot before each exercise uses its group\'s plate colour', async () => {
+    for (const group of ['chest', 'legs'] as const) {
+      mockCategory = group;
+      const { unmount } = await render(<CategoryScreen />);
+      const dots = screen
+        .getAllByTestId(/^dot-/)
+        .map((n) => (StyleSheet.flatten(n.props.style) as { backgroundColor?: string }).backgroundColor);
+      expect(dots.every((c) => c === plateColors[group])).toBe(true);
+      expect(dots).toHaveLength(6);
+      await unmount();
+    }
   });
 });

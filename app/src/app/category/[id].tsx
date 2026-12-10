@@ -38,7 +38,7 @@ function ExerciseRow({ exercise, target, plate }: { exercise: Exercise; target: 
       onPress={() => router.push({ pathname: '/exercise/[id]', params: { id: exercise.id } })}
       style={({ pressed }) => [styles.row, { borderColor: look.cardBorder }, pressed && styles.pressed]}
     >
-      <View style={[styles.dot, { backgroundColor: plate }]} />
+      <View testID={`dot-${exercise.id}`} style={[styles.dot, { backgroundColor: plate }]} />
       <View style={styles.rowText}>
         <Txt variant="label">{exerciseName(exercise)}</Txt>
         {target.kind === 'none' && (

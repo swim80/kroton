@@ -2,6 +2,11 @@
 
 Newest first. One line per decision: date — decision — why.
 
+## 2026-12-10: Look B chosen; plate colours moved into the logo palette
+- George chose **look B**, the gradient one. Look A, the long-press switch and its hint text are removed (test UI-HOME-05 retired).
+- Chest red and legs yellow clashed with the logo, so the plates now follow the teal → blue → violet palette: **chest rose #F472B6, back blue #4D8DFF, legs cyan #22D3EE, shoulders green #3FD08A, arms violet #B07CFF**. Checked for contrast on the background (all ≥ 6:1) and for being clearly different from each other.
+- The dots before exercise names use the same plate colours (test UI-LIST-08). Success now uses the teal accent instead of the shoulders green, and chart series 1 and 3 follow the plates.
+
 ## 2026-12-09: Design pass (George's first-device feedback)
 - The Home header uses the real logo lockup (transparent, @3x: `brand/logo/kroton-logo-header.png`) plus the uppercase tagline, over a soft glow.
 - Two looks to compare on the iPhone: **A (default, subtle)**, a navy glow with neutral cards, and **B (bolder)**, a teal → blue → violet glow, blue-tinted card edges, a violet-edged earned chip, and a teal → blue Save button. Long-press the logo to switch (not saved between launches). George picks one; then the other is removed along with the switch and its hint.

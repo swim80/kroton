@@ -15,7 +15,7 @@ jest.mock('expo-router', () => ({
 /* eslint-disable import/first -- imports must come after jest.mock() */
 import { localDay } from '../logic/dates';
 import { useStore } from '../store/useStore';
-import { looks, plateColors } from '../theme';
+import { brand, colors, look, plateColors } from '../theme';
 import Home from '../app/index';
 
 const borderOf = (el: { props: { style?: unknown } }) =>
@@ -25,7 +25,6 @@ describe('screen: Home', () => {
   beforeAll(() => useStore.getState().init());
   beforeEach(() => {
     mockPush.mockClear();
-    useStore.setState({ look: 'A' });
   });
 
   it('[UI-HOME-01] shows the logo lockup and the tagline', async () => {
@@ -62,29 +61,30 @@ describe('screen: Home', () => {
     expect(mockPush).toHaveBeenCalledWith('/summary');
   });
 
-  it('[UI-HOME-05] holding the logo switches between look A and look B', async () => {
-    await render(<Home />);
-    expect(screen.getByText('Look A · hold the logo to compare')).toBeTruthy();
-    await fireEvent(screen.getByTestId('home-logo'), 'longPress');
-    expect(useStore.getState().look).toBe('B');
-    expect(screen.getByText('Look B · hold the logo to compare')).toBeTruthy();
+  // UI-HOME-05 (A/B look switch) retired 2026-12-10 when look B was chosen. IDs are never reused.
+
+  it('[UI-HOME-06] the look never uses a plate colour', () => {
+    const used = [look.cardBorder, ...look.action, look.earned.border, look.earned.fill, ...look.headerGlow];
+    for (const plate of Object.values(plateColors)) expect(used).not.toContain(plate);
   });
 
-  it('[UI-HOME-06] plate colours keep their meaning in both looks', () => {
-    // Looks only tint borders, glow and the action; they never override plate colours.
-    for (const look of Object.values(looks)) {
-      const used = [look.cardBorder, ...look.action, look.earned.border, look.earned.fill];
-      for (const plate of Object.values(plateColors)) expect(used).not.toContain(plate);
-    }
-  });
-
-  it('[UI-HOME-07] cards use the current look\'s border colour', async () => {
-    useStore.setState({ look: 'B' });
+  it('[UI-HOME-07] cards use the look\'s blue-tinted border', async () => {
     await render(<Home />);
     // Walk up from the card's title to the first element that has a border colour: the card.
     type Node = { parent: Node | null; props: { style?: unknown } };
     let node: Node | null = screen.getByText('Back') as unknown as Node;
     while (node && !borderOf(node)) node = node.parent;
-    expect(node && borderOf(node)).toBe(looks.B.cardBorder);
+    expect(node && borderOf(node)).toBe(look.cardBorder);
+  });
+
+  it('[UI-HOME-08] plate colours come from the logo palette: five distinct colours, none of them the action/success teal', () => {
+    const plates = Object.values(plateColors).map((c) => c.toLowerCase());
+    expect(new Set(plates).size).toBe(5);
+    expect(plates).not.toContain(colors.accent.toLowerCase());
+    expect(plates).not.toContain(colors.success.toLowerCase());
+    // Chest and legs moved into the palette on 2026-12-10 (no more red and yellow).
+    expect(plateColors.chest.toLowerCase()).toBe('#f472b6');
+    expect(plateColors.legs.toLowerCase()).toBe('#22d3ee');
+    expect(brand.teal.toLowerCase()).toBe(colors.accent.toLowerCase());
   });
 });
