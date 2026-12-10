@@ -22,7 +22,11 @@ type ColorName =
   | 'plate-legs'
   | 'plate-shoulders'
   | 'plate-arms'
-  | 'plate-off';
+  | 'plate-off'
+  | 'brand-teal'
+  | 'brand-blue'
+  | 'brand-violet'
+  | 'brand-navy';
 
 const px = (v: string) => parseFloat(v);
 
@@ -59,6 +63,36 @@ export const plateColors = {
   shoulders: color('plate-shoulders'),
   arms: color('plate-arms'),
 } as const;
+
+/** Logo colours. Supporting tones only: never on plates, never a second action colour. */
+export const brand = {
+  teal: color('brand-teal'),
+  blue: color('brand-blue'),
+  violet: color('brand-violet'),
+  navy: color('brand-navy'),
+} as const;
+
+/**
+ * The Kroton look (chosen 2026-12-10, "look B"): the logo's teal → blue → violet in supporting roles.
+ * Teal stays the only action colour; plate colours keep their fixed meanings.
+ */
+export interface Look {
+  /** Colours of the glow behind the Home header, top to bottom (fades into bg). */
+  headerGlow: readonly [string, string, ...string[]];
+  /** Border of cards and list rows. */
+  cardBorder: string;
+  /** Fill of the primary (Save) button: one colour, or a left → right gradient. */
+  action: readonly [string, ...string[]];
+  /** The "earned it ▲" chip. */
+  earned: { border: string; fill: string; text: string };
+}
+
+export const look: Look = {
+  headerGlow: [withAlpha(brand.teal, 0.22), withAlpha(brand.blue, 0.18), withAlpha(brand.violet, 0.12), withAlpha(color('bg'), 0)],
+  cardBorder: withAlpha(brand.blue, 0.28),
+  action: [brand.teal, brand.blue],
+  earned: { border: withAlpha(brand.violet, 0.6), fill: withAlpha(brand.blue, 0.16), text: color('accent') },
+};
 
 export const space = {
   s1: token(tokens.spacing.tokens, 'space-1'),

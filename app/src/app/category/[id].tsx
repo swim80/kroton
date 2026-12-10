@@ -13,6 +13,7 @@ import { targetFor } from '../../logic/workout';
 import type { Target } from '../../progression';
 import { useStore } from '../../store/useStore';
 import { colors, plateColors, radius, size, space } from '../../theme';
+import { useLook } from '../../lib/useLook';
 
 function chipFor(target: Target): { label: string; tone: ChipTone } | null {
   switch (target.kind) {
@@ -30,13 +31,14 @@ function chipFor(target: Target): { label: string; tone: ChipTone } | null {
 
 function ExerciseRow({ exercise, target, plate }: { exercise: Exercise; target: Target; plate: string }) {
   const chip = chipFor(target);
+  const look = useLook();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push({ pathname: '/exercise/[id]', params: { id: exercise.id } })}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, { borderColor: look.cardBorder }, pressed && styles.pressed]}
     >
-      <View style={[styles.dot, { backgroundColor: plate }]} />
+      <View testID={`dot-${exercise.id}`} style={[styles.dot, { backgroundColor: plate }]} />
       <View style={styles.rowText}>
         <Txt variant="label">{exerciseName(exercise)}</Txt>
         {target.kind === 'none' && (

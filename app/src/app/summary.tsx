@@ -12,6 +12,7 @@ import { headline, nextTime } from '../logic/summaryText';
 import { workoutSummary } from '../logic/workout';
 import { useStore } from '../store/useStore';
 import { colors, plateColors, radius, space } from '../theme';
+import { useLook } from '../lib/useLook';
 
 export default function Summary() {
   const exercises = useStore((s) => s.exercises);
@@ -19,13 +20,14 @@ export default function Summary() {
   const insets = useSafeAreaInsets();
   const summary = useMemo(() => workoutSummary(exercises, sets, localDay()), [exercises, sets]);
   const next = nextTime(summary);
+  const look = useLook();
 
   return (
     <ScrollView
       style={styles.screen}
       contentContainerStyle={[styles.content, { paddingTop: insets.top + space.s5, paddingBottom: insets.bottom + space.s5 }]}
     >
-      <View style={styles.card}>
+      <View style={[styles.card, { borderColor: look.cardBorder }]}>
         <Txt variant="small" color={colors.muted}>
           {t('summary.title')}
         </Txt>

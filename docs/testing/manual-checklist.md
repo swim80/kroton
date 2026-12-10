@@ -16,3 +16,4 @@ Add a row when a feature ships that needs the real device. Never renumber or reu
 | MAN-08 | Turn on Settings → Accessibility → Reduce Motion | Animations are reduced; the app still works |
 | MAN-09 | Turn on the largest text size (Dynamic Type) | Text stays readable and buttons are still tappable |
 | MAN-10 | Use the app with one hand between sets, gym gloves on if possible | Every main action is reachable and big enough (≥ 44 pt) |
+| MAN-11 | Browse Home, then Chest, Legs and Arms; open an exercise | The logo is crisp; the plate colours, rings and dots feel like one family with the logo; Save stays readable |

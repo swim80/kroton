@@ -18,6 +18,7 @@ import { feedbackFor, targetFor, type SetFeedback } from '../../logic/workout';
 import { STEP_BY_EQUIPMENT, type Equipment, type Target } from '../../progression';
 import { useStore } from '../../store/useStore';
 import { colors, radius, size, space, type } from '../../theme';
+import { useLook } from '../../lib/useLook';
 
 const REPS = Array.from({ length: MAX_REPS }, (_, i) => i + 1);
 const RANGES = ['6-10', '8-12', '10-15', '12-20'] as const;
@@ -80,8 +81,9 @@ function LastToToday({ target }: { target: Exclude<Target, { kind: 'none' }> }) 
 
 function TargetLine({ target, exercise }: { target: Target; exercise: Exercise }) {
   const note = targetNote(target, exercise);
+  const look = useLook();
   return (
-    <View style={styles.targetCard}>
+    <View style={[styles.targetCard, { borderColor: look.cardBorder }]}>
       {target.kind !== 'none' && <LastToToday target={target} />}
       {note && (
         <Txt variant="small" color={target.kind === 'earned' ? colors.accent : colors.muted}>
@@ -106,8 +108,9 @@ function SetRow({
   onDelete(): void;
 }) {
   const [armed, setArmed] = useState(false);
+  const look = useLook();
   return (
-    <View style={[styles.setRow, editing && styles.setRowEditing]}>
+    <View style={[styles.setRow, { borderColor: look.cardBorder }, editing && styles.setRowEditing]}>
       <Txt variant="small" color={colors.muted} style={styles.setN} number>
         {t('log.setN', { n })}
       </Txt>
@@ -140,6 +143,7 @@ function SetRow({
 }
 
 export default function ExerciseScreen() {
+  const look = useLook();
   const { id } = useLocalSearchParams<{ id: string }>();
   const exercise = useStore((s) => s.exercises.find((e) => e.id === id));
   const allSets = useStore((s) => s.sets);
@@ -217,7 +221,7 @@ export default function ExerciseScreen() {
       >
         <TargetLine target={target} exercise={exercise} />
 
-        <View style={styles.reels}>
+        <View style={[styles.reels, { borderColor: look.cardBorder }]}>
           <Reel
             values={kgList}
             value={kgState}
