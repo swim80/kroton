@@ -4,7 +4,7 @@ Newest first. One line per decision: date — decision — why.
 
 ## 2026-12-10: Look B chosen; plate colours moved into the logo palette
 - George chose **look B**, the gradient one. Look A, the long-press switch and its hint text are removed (test UI-HOME-05 retired).
-- Chest red and legs yellow clashed with the logo, so the plates now follow the teal → blue → violet palette: **chest rose #F472B6, back blue #4D8DFF, legs cyan #22D3EE, shoulders green #3FD08A, arms violet #B07CFF**. Checked for contrast on the background (all ≥ 6:1) and for being clearly different from each other.
+- Chest red and legs yellow clashed with the logo, so the plates now follow the teal → blue → violet palette: **chest lilac #D8B4FE (George, 10 Dec: rose rejected; lilac is a lighter violet than arms), back blue #4D8DFF, legs cyan #22D3EE, shoulders green #3FD08A, arms violet #B07CFF**. Checked for contrast on the background (all ≥ 6:1) and for being clearly different from each other.
 - The dots before exercise names use the same plate colours (test UI-LIST-08). Success now uses the teal accent instead of the shoulders green, and chart series 1 and 3 follow the plates.
 
 ## 2026-12-09: Design pass (George's first-device feedback)

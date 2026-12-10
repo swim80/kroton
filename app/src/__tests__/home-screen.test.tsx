@@ -83,7 +83,7 @@ describe('screen: Home', () => {
     expect(plates).not.toContain(colors.accent.toLowerCase());
     expect(plates).not.toContain(colors.success.toLowerCase());
     // Chest and legs moved into the palette on 2026-12-10 (no more red and yellow).
-    expect(plateColors.chest.toLowerCase()).toBe('#f472b6');
+    expect(plateColors.chest.toLowerCase()).toBe('#d8b4fe');
     expect(plateColors.legs.toLowerCase()).toBe('#22d3ee');
     expect(brand.teal.toLowerCase()).toBe(colors.accent.toLowerCase());
   });

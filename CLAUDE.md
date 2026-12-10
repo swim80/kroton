@@ -34,7 +34,7 @@ Read this file first in every session. Keep it short and current: when a decisio
 - Dark only (near-black #05060A). One action colour (`accent` teal #2DE2C4) per screen. The logo's blue and violet (`brand-*` tokens) appear only as supporting tones through `look` in `theme.ts` (read via `useLook()`): the header glow, the blue-tinted card edges, the violet-edged earned chip and the teal → blue Save button. Never use them as a second action colour, and never hard-code them.
 - The Home header shows the real logo lockup (`brand/logo/kroton-logo-header.png`), never the name typed in a font.
 - App icon and logos live in `brand/logo/` (SVG + PNG, iOS sizes in `brand/logo/ios/`).
-- Plate colours come from the logo palette and have fixed meanings: chest rose, back blue, legs cyan, shoulders green, arms violet. Never reuse them for anything else. Success/confirmation uses the teal accent, never a plate colour.
+- Plate colours come from the logo palette and have fixed meanings: chest lilac, back blue, legs cyan, shoulders green, arms violet. Never reuse them for anything else. Success/confirmation uses the teal accent, never a plate colour.
 - Barlow Condensed for numbers and titles, Inter for text. Numbers never wrap.
 - Touch targets ≥ 44pt. Respect Dynamic Type where possible and Reduce Motion always.
 - The signature interactions — the kg/reps reels with haptics, the home barbell, the "NEW RECORD" moment — must feel native and fast (60fps).
